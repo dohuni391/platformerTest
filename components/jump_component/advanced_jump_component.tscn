@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bvbkjevgh2x0t"]
+
+[ext_resource type="Script" uid="uid://disl330cpfd1v" path="res://components/jump_component/advanced_jump_component.gd" id="1_70h1e"]
+
+[node name="AdvancedJumpComponent" type="Node2D" unique_id=1071341684 node_paths=PackedStringArray("jump_buffer_timer", "coyote_timer")]
+script = ExtResource("1_70h1e")
+jump_buffer_timer = NodePath("JumpBufferTimer")
+coyote_timer = NodePath("CoyoteTimer")
+
+[node name="JumpBufferTimer" type="Timer" parent="." unique_id=1949323739]
+wait_time = 0.1
+one_shot = true
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=505049619]
+wait_time = 0.08
+one_shot = true

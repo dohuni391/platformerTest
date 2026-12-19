@@ -1,0 +1,4 @@
+[gd_scene format=3 uid="uid://dc3x8u30kqnkp"]
+
+[node name="HitboxComponent" type="Area2D" unique_id=193871213]
+monitoring = false

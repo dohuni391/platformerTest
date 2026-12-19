@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d38qhascnqjbf"]
+
+[ext_resource type="Script" uid="uid://cwu17wimdm3yv" path="res://effect_system/status_manager.gd" id="1_a0c5x"]
+
+[node name="StatusManager" type="Node" unique_id=451110103]
+script = ExtResource("1_a0c5x")

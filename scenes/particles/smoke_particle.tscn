@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://cvbmdko0yusm0"]
+
+[ext_resource type="Texture2D" uid="uid://bnm6jd2uo0s8e" path="res://assets/Particles/circle.png" id="1_7ytub"]
+
+[sub_resource type="Curve" id="Curve_co3lg"]
+_data = [Vector2(0, 0.90026855), 0.0, 0.0, 0, 0, Vector2(1, 0.49884927), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_sb5y2"]
+curve = SubResource("Curve_co3lg")
+
+[sub_resource type="Curve" id="Curve_7ytub"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.5013426), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_co3lg"]
+curve = SubResource("Curve_7ytub")
+
+[sub_resource type="Curve" id="Curve_sb5y2"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.25339368, 1), 0.0, 0.0, 0, 0, Vector2(0.5022625, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.6996547), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_fyipa"]
+curve = SubResource("Curve_sb5y2")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_co3lg"]
+lifetime_randomness = 0.1
+particle_flag_disable_z = true
+radial_velocity_min = -2.2351742e-05
+radial_velocity_max = 9.999977
+radial_velocity_curve = SubResource("CurveTexture_co3lg")
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_fyipa")
+alpha_curve = SubResource("CurveTexture_sb5y2")
+collision_mode = 1
+collision_friction = 0.0
+collision_bounce = 0.0
+
+[node name="SmokeParticle" type="GPUParticles2D" unique_id=226724649]
+emitting = false
+texture = ExtResource("1_7ytub")
+one_shot = true
+randomness = 0.1
+process_material = SubResource("ParticleProcessMaterial_co3lg")

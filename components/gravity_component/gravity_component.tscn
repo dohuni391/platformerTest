@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://xangnw4anxvi"]
+
+[ext_resource type="Script" uid="uid://d2f2y30e8gkrq" path="res://components/gravity_component/gravity_component.gd" id="1_0agm7"]
+
+[node name="GravityComponent" type="Node" unique_id=505124058]
+script = ExtResource("1_0agm7")
+gravity = 980.0

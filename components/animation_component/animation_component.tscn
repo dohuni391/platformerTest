@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://q2p8ts70ej3v"]
+
+[ext_resource type="Script" uid="uid://b14caw7w8h60i" path="res://components/animation_component/animation_component.gd" id="1_5oied"]
+
+[node name="AnimationComponent" type="Node" unique_id=211463316 node_paths=PackedStringArray("sprite")]
+script = ExtResource("1_5oied")
+sprite = NodePath("")

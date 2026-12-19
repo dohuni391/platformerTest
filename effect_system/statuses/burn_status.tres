@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="Status" format=3 uid="uid://bugyhgyearkbs"]
+
+[ext_resource type="Script" uid="uid://c3dw606w75vc5" path="res://effect_system/effects/effect.gd" id="1_mx54m"]
+[ext_resource type="Script" uid="uid://8bqo4ry0tohb" path="res://effect_system/effects/color_change_effect.gd" id="2_jnhcw"]
+[ext_resource type="PackedScene" uid="uid://bcmefvcbp7xom" path="res://scenes/particles/flame_particle.tscn" id="2_mx54m"]
+[ext_resource type="Script" uid="uid://csn0qigoctld7" path="res://effect_system/modifiers/modifer.gd" id="3_yuqb8"]
+[ext_resource type="Script" uid="uid://l5pr0cybbnii" path="res://effect_system/modifiers/particle_modifer.gd" id="5_p8t2f"]
+[ext_resource type="Script" uid="uid://dvhxu3i2d53ll" path="res://effect_system/modifiers/spread_modifer.gd" id="6_xy5hd"]
+[ext_resource type="Script" uid="uid://ijefxhfacce6" path="res://effect_system/statuses/status.gd" id="7_jtweq"]
+[ext_resource type="Script" uid="uid://dmm1f4xmy033s" path="res://effect_system/effects/knockback_effect.gd" id="8_mx54m"]
+[ext_resource type="Script" uid="uid://uttb8x8gshhq" path="res://effect_system/effects/damage_effect.gd" id="8_owogm"]
+
+[sub_resource type="Resource" id="Resource_mx54m"]
+script = ExtResource("5_p8t2f")
+particle_scene = ExtResource("2_mx54m")
+metadata/_custom_type_script = "uid://l5pr0cybbnii"
+
+[sub_resource type="Resource" id="Resource_yuqb8"]
+script = ExtResource("6_xy5hd")
+status_to_spread_path = "res://effect_system/statuses/burn_status.tres"
+spread_probability = 0.75
+metadata/_custom_type_script = "uid://dvhxu3i2d53ll"
+
+[sub_resource type="Resource" id="Resource_p8t2f"]
+script = ExtResource("2_jnhcw")
+tint = Color(1, 1, 1, 1)
+metadata/_custom_type_script = "uid://8bqo4ry0tohb"
+
+[sub_resource type="Resource" id="Resource_u8ouc"]
+script = ExtResource("2_jnhcw")
+tint = Color(0.24818614, 0, 0.010371984, 1)
+metadata/_custom_type_script = "uid://8bqo4ry0tohb"
+
+[sub_resource type="Resource" id="Resource_jnhcw"]
+script = ExtResource("8_owogm")
+amount = 2.5
+metadata/_custom_type_script = "uid://uttb8x8gshhq"
+
+[sub_resource type="Resource" id="Resource_cyi1x"]
+script = ExtResource("8_mx54m")
+mode = 1
+force_amount = -5.0
+pop_up_force = -10.0
+metadata/_custom_type_script = "uid://dmm1f4xmy033s"
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("7_jtweq")
+type = 1
+display_name = "Burned"
+modifiers = Array[ExtResource("3_yuqb8")]([SubResource("Resource_mx54m"), SubResource("Resource_yuqb8")])
+on_start_effects = Array[ExtResource("1_mx54m")]([SubResource("Resource_u8ouc")])
+on_tick_effects = Array[ExtResource("1_mx54m")]([SubResource("Resource_jnhcw"), SubResource("Resource_cyi1x")])
+on_end_effects = Array[ExtResource("1_mx54m")]([SubResource("Resource_p8t2f")])
